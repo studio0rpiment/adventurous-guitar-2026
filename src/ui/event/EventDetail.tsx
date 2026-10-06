@@ -5,6 +5,7 @@ import { ParticipantChip } from "@/ui/event/ParticipantChip";
 import { ParticipantBio } from "@/ui/event/ParticipantBio";
 import { kindColor } from "@/ui/event/kind";
 import { CurvedTitle } from "@/ui/event/CurvedTitle";
+import { Programme } from "@/ui/event/Programme";
 import { ExtLink } from "@/ui/ExtLink";
 import { Paras } from "@/ui/Paras";
 
@@ -90,6 +91,13 @@ export function EventDetail({
       {event.note && <p className="ags-event__note">{event.note}</p>}
 
       {event.abstract && <Paras text={event.abstract} />}
+
+      {event.programme && (
+        <section className="ags-event__programme">
+          <h4 className="ags-event__h">Programme</h4>
+          <Programme items={event.programme} />
+        </section>
+      )}
 
       {people.length > 0 && (
         <section className="ags-event__lineup">

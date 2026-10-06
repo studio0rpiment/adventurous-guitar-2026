@@ -96,7 +96,7 @@ export const PARTICIPANTS: Participant[] = [
       { name: "Fiona Xue Ju", role: "Live electronics" },
       { name: "Drew Farrar", role: "Electric guitar" },
     ],
-    aliases: ["Double Mono", "Fiona Xue Ju", "Drew Farrar"],
+    aliases: ["Double Mono", "Fiona Xue Ju", "Fiona XJ", "Drew Farrar"],
   },
   {
     id: "doyle",

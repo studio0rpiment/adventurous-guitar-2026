@@ -18,6 +18,7 @@ import {
   ONGOING,
   SCHEDULE,
   VENUES,
+  type ProgrammeItem,
   type ScheduleSlot,
   type SlotKind,
   type Venue,
@@ -39,6 +40,8 @@ export interface FestivalEvent {
   performers?: string;
   note?: string;
   abstract?: string;
+  /** Running order, when the slot is a concert with one. */
+  programme?: ProgrammeItem[];
   link?: string;
   linkLabel?: string;
   kind: SlotKind;
@@ -94,13 +97,23 @@ SCHEDULE.forEach((day) => {
         performers: slot.performers,
         note: slot.note,
         abstract: slot.abstract,
+        programme: slot.programme,
         link: slot.link,
         linkLabel: slot.linkLabel,
         kind: slot.kind ?? "performance",
         venueName: block.venue,
         venueNote: block.venueNote,
         venue: venueByName(block.venue),
-        haystack: `${slot.title} ${slot.performers ?? ""}`.toLowerCase(),
+        // Programme credits count too: a player named only on the running
+        // order (an assistant technician, a duo's members) is still in the
+        // line-up.
+        haystack: [
+          slot.title,
+          slot.performers ?? "",
+          ...(slot.programme ?? []).flatMap((it) => [it.by, ...it.credits]),
+        ]
+          .join(" ")
+          .toLowerCase(),
         slot,
       };
       ALL.push(event);

@@ -188,8 +188,13 @@ function vevent(event: FestivalEvent, t: Timing, stamp: string): string[] {
     .filter(Boolean)
     .join("\n\n");
 
-  const where = event.venue?.org ?? event.venueNote;
-  const location = where ? `${event.venueName}, ${where}` : event.venueName;
+  // Name, then the block's note (a room number lives there), then the venue's
+  // org — each skipped when an earlier/later part already says it.
+  const parts = [event.venueName, event.venueNote, event.venue?.org]
+    .flatMap((p) => (p ? p.split(" · ") : []))
+    .filter((p, i, all) => !all.some((q, j) => j !== i && q !== p && q.includes(p)))
+    .filter((p, i, all) => all.indexOf(p) === i);
+  const location = parts.join(", ");
 
   return [
     "BEGIN:VEVENT",

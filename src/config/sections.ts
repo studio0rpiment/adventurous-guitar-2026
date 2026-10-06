@@ -19,11 +19,24 @@ export type SectionId =
 
 export type SlotKind = "performance" | "talk" | "social";
 
+/** One piece on a concert's running order. `credits` are the printed
+ *  performer lines, verbatim as the programme has them. */
+export interface ProgrammeItem {
+  title: string;
+  /** Who it's billed under — the headline name after the title. */
+  by: string;
+  credits: string[];
+}
+
 export interface ScheduleSlot {
   time: string;
   title: string;
   performers?: string;
   note?: string;
+  /** A concert's running order, in performance sequence. The card prints it
+   *  as a programme; `performers` stays the one-line billing for the island
+   *  and the index row. Edit here when the order changes. */
+  programme?: ProgrammeItem[];
   /** Long-form talk copy. Paragraphs are split on blank lines when rendered. */
   abstract?: string;
   link?: string;
@@ -102,8 +115,58 @@ export const SCHEDULE: ScheduleDay[] = [
             time: "7 PM",
             duration: 120,
             title: "Concert",
+            // Billing follows the running order below.
             performers:
-              "Chapman Welch / Thomas Helton, Sandy Ewen, Kevin Patton, DOUBLEMONO, Asher Lurie, Aisling Ma, Kelly Doyle, Brad Allen Williams",
+              "Chapman Welch / Thomas Helton, Kelly Doyle, Aisling Ma, Kevin Patton, Asher Lurie, Brad Allen Williams, DOUBLEMONO, Sandy Ewen",
+            // Running order from Chapman, "program order for Thursday", Oct 6.
+            programme: [
+              {
+                title: "Secret Society",
+                by: "Chapman Welch",
+                credits: [
+                  "Chapman Welch, electric guitar and live electronics",
+                  "Thomas Helton, double bass and live electronics",
+                ],
+              },
+              {
+                title: "Improvisation",
+                by: "Kelly Doyle",
+                credits: ["Kelly Doyle, electric guitar"],
+              },
+              {
+                title: "Insecure Rejection",
+                by: "Aisling Ma",
+                credits: [
+                  "Aisling Ma, electric guitar and live electronics",
+                  "Wenshi Chen, assistant technician",
+                ],
+              },
+              {
+                title: "There Are More Ways Than One",
+                by: "Kevin Patton",
+                credits: ["Kevin Patton, electric guitar and live electronics"],
+              },
+              {
+                title: "Voltage Rip",
+                by: "Asher Lurie",
+                credits: ["Asher Lurie, electric guitar"],
+              },
+              {
+                title: "Improvisation",
+                by: "Brad Allen Williams",
+                credits: ["Brad Allen Williams, electric guitar"],
+              },
+              {
+                title: "Syzygys",
+                by: "DOUBLEMONO",
+                credits: ["Fiona XJ, live electronics", "Drew Farrar, electric guitar"],
+              },
+              {
+                title: "Improvisation",
+                by: "Sandy Ewen",
+                credits: ["Sandy Ewen, electric guitar"],
+              },
+            ],
             kind: "performance",
           },
         ],
@@ -144,8 +207,8 @@ export const SCHEDULE: ScheduleDay[] = [
         ],
       },
       {
-        venue: "Electrical Engineering & Computer Science Dept.",
-        venueNote: "Rice University — room & department title TBA",
+        venue: "Duncan Hall",
+        venueNote: "Room 1070 · Rice University",
         slots: [
           {
             time: "2 PM",
@@ -228,10 +291,10 @@ export const VENUES: Venue[] = [
     mapUrl: "https://maps.google.com/?q=Shepherd+School+of+Music+Rice+University",
   },
   {
-    name: "Electrical Engineering & Computer Science Dept.",
+    name: "Duncan Hall",
     org: "Rice University",
-    note: "DSP talk — specific room & department title TBA",
-    mapUrl: "https://maps.google.com/?q=Rice+University+Electrical+Computer+Engineering",
+    note: "Room 1070 · Peter McCulloch talk (Fri)",
+    mapUrl: "https://maps.google.com/?q=Duncan+Hall+Rice+University+Houston",
   },
   {
     name: "Dan Electro’s Guitar Bar",

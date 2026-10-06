@@ -741,6 +741,55 @@ canvas {
   margin: 0;
   padding: 0;
 }
+/* A concert's running order. Same rule-above treatment as the line-up so the
+   two sections read as siblings; the pieces themselves are a hanging list. */
+.ags-event__programme {
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(244, 241, 234, 0.14);
+}
+.ags-programme {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: piece;
+}
+.ags-programme__item {
+  position: relative;
+  margin-top: 0.8rem;
+  padding-left: 1.6rem;
+}
+.ags-programme__item::before {
+  counter-increment: piece;
+  content: counter(piece);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ags-muted);
+}
+.ags-programme__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  align-items: baseline;
+}
+.ags-programme__title {
+  font-size: 0.92rem;
+  color: var(--ags-fg);
+}
+.ags-programme__by {
+  font-size: 0.78rem;
+  color: var(--ags-accent);
+}
+.ags-programme__credits {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  font-size: 0.76rem;
+  color: var(--ags-muted);
+}
 .ags-event__links {
   display: flex;
   flex-wrap: wrap;
@@ -1033,10 +1082,20 @@ canvas {
      as a poster, and this is a page you actually read. */
   text-align: left;
 }
-.ags-event--large .ags-event__lineup {
+.ags-event--large .ags-event__lineup,
+.ags-event--large .ags-event__programme {
   margin-top: 1.8rem;
   padding-top: 1.3rem;
   text-align: left;
+}
+.ags-event--large .ags-programme__title {
+  font-size: 1.05rem;
+}
+.ags-event--large .ags-programme__by {
+  font-size: 0.86rem;
+}
+.ags-event--large .ags-programme__credits {
+  font-size: 0.82rem;
 }
 .ags-event--large .ags-event__h {
   font-size: 0.74rem;
